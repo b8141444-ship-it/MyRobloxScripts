@@ -1,0 +1,266 @@
+-- 🌙 Moondiety Hub | КОМПАКТНЫЙ УЛЬТРА КРУТОЙ ЛОАДЕР ОТ Lua_Rbx (ВСЁ ВЛЕЗАЕТ, КНОПКИ ПОМЕНЬШЕ)
+-- Ключ: 1234
+-- Если нужен другой ключ — напиши мне, я могу сделать вам ключ для скрипта!
+-- Только твоя реклама: t.me/Lua_Rbx | t.me/proscriptLua
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local StarterGui = game:GetService("StarterGui")
+local Player = Players.LocalPlayer
+local PlayerGui = Player:WaitForChild("PlayerGui")
+
+-- ScreenGui
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "CompactMoondietyLoader"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = PlayerGui
+
+-- Лёгкий фон с блюром
+local Background = Instance.new("Frame")
+Background.Size = UDim2.new(1, 0, 1, 0)
+Background.BackgroundColor3 = Color3.fromRGB(10, 10, 20)
+Background.BackgroundTransparency = 0.4
+Background.Parent = ScreenGui
+
+local Blur = Instance.new("BlurEffect")
+Blur.Size = 12
+Blur.Parent = Background
+
+-- Главный фрейм (уменьшен до 420x560 — всё идеально влезает)
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 420, 0, 560)
+MainFrame.Position = UDim2.new(0.5, -210, 0.5, -280)
+MainFrame.BackgroundColor3 = Color3.fromRGB(8, 8, 18)
+MainFrame.BorderSizePixel = 0
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 24)
+MainCorner.Parent = MainFrame
+
+local MainGradient = Instance.new("UIGradient")
+MainGradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(45, 30, 75)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 10, 25))
+}
+MainGradient.Rotation = 90
+MainGradient.Parent = MainFrame
+
+-- Glow бордер
+local Glow = Instance.new("ImageLabel")
+Glow.Size = UDim2.new(1, 16, 1, 16)
+Glow.Position = UDim2.new(0, -8, 0, -8)
+Glow.BackgroundTransparency = 1
+Glow.Image = "rbxassetid://4996891970"
+Glow.ImageColor3 = Color3.fromRGB(0, 180, 255)
+Glow.ImageTransparency = 0.65
+Glow.ScaleType = Enum.ScaleType.Slice
+Glow.SliceCenter = Rect.new(20, 20, 280, 280)
+Glow.ZIndex = -1
+Glow.Parent = MainFrame
+
+-- Moon иконка
+local Logo = Instance.new("ImageLabel")
+Logo.Size = UDim2.new(0, 80, 0, 80)
+Logo.Position = UDim2.new(0, 30, 0, 25)
+Logo.BackgroundTransparency = 1
+Logo.Image = "rbxassetid://11310296535"  -- Крутая moon
+Logo.Parent = MainFrame
+
+-- Заголовок
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -40, 0, 80)
+Title.Position = UDim2.new(0, 20, 0, 100)
+Title.BackgroundTransparency = 1
+Title.Text = "MOONDIETY HUB"
+Title.TextColor3 = Color3.fromRGB(0, 255, 255)
+Title.TextScaled = true
+Title.Font = Enum.Font.GothamBlack
+Title.Parent = MainFrame
+
+local Subtitle = Instance.new("TextLabel")
+Subtitle.Size = UDim2.new(1, -40, 0, 40)
+Subtitle.Position = UDim2.new(0, 20, 0, 170)
+Subtitle.BackgroundTransparency = 1
+Subtitle.Text = "Dead Rails Edition | 2026"
+Subtitle.TextColor3 = Color3.fromRGB(100, 255, 255)
+Subtitle.TextScaled = true
+Subtitle.Font = Enum.Font.GothamBold
+Subtitle.Parent = MainFrame
+
+-- Описание (компактнее)
+local Desc = Instance.new("TextLabel")
+Desc.Size = UDim2.new(1, -60, 0, 140)
+Desc.Position = UDim2.new(0, 30, 0, 210)
+Desc.BackgroundTransparency = 1
+Desc.Text = [[🚂 Топовый хаб: автофарм bonds, ESP, fly, godmode!
+
+Если нужен ключ или помощь — напиши мне, я могу сделать вам ключ для скрипта!
+
+Подпишись: t.me/Lua_Rbx
+Чат за ключами: t.me/proscriptLua
+
+Ключ активации: 1234 🔥]]
+Desc.TextColor3 = Color3.fromRGB(220, 250, 255)
+Desc.TextScaled = true
+Desc.TextWrapped = true
+Desc.Font = Enum.Font.Gotham
+Desc.Parent = MainFrame
+
+-- Кнопка канал (поменьше + иконка)
+local ChannelBtn = Instance.new("TextButton")
+ChannelBtn.Size = UDim2.new(1, -80, 0, 50)
+ChannelBtn.Position = UDim2.new(0, 40, 0, 360)
+ChannelBtn.BackgroundColor3 = Color3.fromRGB(0, 140, 255)
+ChannelBtn.Text = " Подписаться на канал"
+ChannelBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ChannelBtn.TextScaled = true
+ChannelBtn.Font = Enum.Font.GothamBold
+ChannelBtn.TextXAlignment = Enum.TextXAlignment.Left
+ChannelBtn.Parent = MainFrame
+Instance.new("UICorner", ChannelBtn).CornerRadius = UDim.new(0, 14)
+
+local ChanIcon = Instance.new("ImageLabel")
+ChanIcon.Size = UDim2.new(0, 36, 0, 36)
+ChanIcon.Position = UDim2.new(0, 12, 0.5, -18)
+ChanIcon.BackgroundTransparency = 1
+ChanIcon.Image = "rbxassetid://6034834868"  -- Громкоговоритель
+ChanIcon.ImageColor3 = Color3.fromRGB(255, 80, 80)
+ChanIcon.Parent = ChannelBtn
+
+-- Кнопка чат
+local ChatBtn = Instance.new("TextButton")
+ChatBtn.Size = UDim2.new(1, -80, 0, 50)
+ChatBtn.Position = UDim2.new(0, 40, 0, 420)
+ChatBtn.BackgroundColor3 = Color3.fromRGB(0, 220, 140)
+ChatBtn.Text = " Чат за ключом"
+ChatBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ChatBtn.TextScaled = true
+ChatBtn.Font = Enum.Font.GothamBold
+ChatBtn.TextXAlignment = Enum.TextXAlignment.Left
+ChatBtn.Parent = MainFrame
+Instance.new("UICorner", ChatBtn).CornerRadius = UDim.new(0, 14)
+
+local ChatIcon = Instance.new("ImageLabel")
+ChatIcon.Size = UDim2.new(0, 36, 0, 36)
+ChatIcon.Position = UDim2.new(0, 12, 0.5, -18)
+ChatIcon.BackgroundTransparency = 1
+ChatIcon.Image = "rbxassetid://6031075936"  -- Чат бабл
+ChatIcon.Parent = ChatBtn
+
+-- TextBox (поменьше)
+local KeyBox = Instance.new("TextBox")
+KeyBox.Size = UDim2.new(1, -80, 0, 50)
+KeyBox.Position = UDim2.new(0, 40, 0, 480)
+KeyBox.BackgroundColor3 = Color3.fromRGB(25, 25, 50)
+KeyBox.PlaceholderText = "Введи ключ (1234)"
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.TextScaled = true
+KeyBox.Font = Enum.Font.GothamBold
+KeyBox.Parent = MainFrame
+Instance.new("UICorner", KeyBox).CornerRadius = UDim.new(0, 14)
+
+-- Кнопка активации (поменьше + ракета)
+local ActivateBtn = Instance.new("TextButton")
+ActivateBtn.Size = UDim2.new(1, -80, 0, 55)
+ActivateBtn.Position = UDim2.new(0, 40, 0, 540)
+ActivateBtn.BackgroundColor3 = Color3.fromRGB(255, 60, 150)
+ActivateBtn.Text = " АКТИВИРОВАТЬ HUB"
+ActivateBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ActivateBtn.TextScaled = true
+ActivateBtn.Font = Enum.Font.GothamBlack
+ActivateBtn.TextXAlignment = Enum.TextXAlignment.Left
+ActivateBtn.Parent = MainFrame
+Instance.new("UICorner", ActivateBtn).CornerRadius = UDim.new(0, 16)
+
+local RocketIcon = Instance.new("ImageLabel")
+RocketIcon.Size = UDim2.new(0, 38, 0, 38)
+RocketIcon.Position = UDim2.new(0, 12, 0.5, -19)
+RocketIcon.BackgroundTransparency = 1
+RocketIcon.Image = "rbxassetid://6034834187"  -- Ракета
+RocketIcon.ImageColor3 = Color3.fromRGB(255, 200, 255)
+RocketIcon.Parent = ActivateBtn
+
+-- Плавное появление
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+MainFrame.BackgroundTransparency = 1
+TweenService:Create(MainFrame, TweenInfo.new(0.9, Enum.EasingStyle.Back), {
+    Size = UDim2.new(0, 420, 0, 560),
+    BackgroundTransparency = 0
+}):Play()
+
+-- Пульс на кнопке активации
+spawn(function()
+    while ActivateBtn.Parent do
+        TweenService:Create(ActivateBtn, TweenInfo.new(1.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+            BackgroundColor3 = Color3.fromRGB(255, 100, 200)
+        }):Play()
+        task.wait()
+    end
+end)
+
+-- Кнопки ссылок
+ChannelBtn.MouseButton1Click:Connect(function()
+    setclipboard("https://t.me/Lua_Rbx")
+    StarterGui:SetCore("SendNotification", {Title = "📢", Text = "Ссылка на канал скопирована ❤️", Duration = 5})
+end)
+
+ChatBtn.MouseButton1Click:Connect(function()
+    setclipboard("https://t.me/proscriptLua")
+    StarterGui:SetCore("SendNotification", {Title = "💬", Text = "Ссылка на чат скопирована 🚀", Duration = 5})
+end)
+
+-- Активация
+ActivateBtn.MouseButton1Click:Connect(function()
+    local key = KeyBox.Text:gsub(" ", "")
+    
+    if key == "1234" then
+        local sound = Instance.new("Sound")
+        sound.SoundId = "rbxassetid://1837832834"
+        sound.Volume = 1
+        sound.Parent = ScreenGui
+        sound:Play()
+
+        StarterGui:SetCore("SendNotification", {Title = "✅ УСПЕХ!", Text = "Запускаем хаб...", Duration = 6})
+
+        TweenService:Create(MainFrame, TweenInfo.new(0.8), {Rotation = 360}):Play()
+
+        local particles = Instance.new("ParticleEmitter")
+        particles.Texture = "rbxassetid://241353019"
+        particles.Color = ColorSequence.new(Color3.fromRGB(0, 255, 255))
+        particles.Lifetime = NumberRange.new(1.8)
+        particles.Rate = 400
+        particles.Speed = NumberRange.new(30)
+        particles.Parent = MainFrame
+        task.delay(3, function() particles:Destroy() end)
+
+        task.wait(1.5)
+        TweenService:Create(MainFrame, TweenInfo.new(1, Enum.EasingStyle.Quint), {BackgroundTransparency = 1, Size = UDim2.new(0,0,0,0)}):Play()
+        task.wait(1.2)
+        ScreenGui:Destroy()
+
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/m00ndiety/Moondiety/refs/heads/main/Loader'))()
+    else
+        StarterGui:SetCore("SendNotification", {Title = "❌ ОШИБКА", Text = "Неверный ключ! Пиши в чат за новым", Duration = 7})
+        local pos = MainFrame.Position
+        for i = 1, 12 do
+            TweenService:Create(MainFrame, TweenInfo.new(0.04), {Position = pos + UDim2.new(0, math.random(-20,20), 0, math.random(-20,20))}):Play()
+            task.wait(0.04)
+        end
+        MainFrame.Position = pos
+    end
+end)
+
+-- Ховер
+local function hover(btn, base, hov)
+    btn.MouseEnter:Connect(function() TweenService:Create(btn, TweenInfo.new(0.3), {BackgroundColor3 = hov}):Play() end)
+    btn.MouseLeave:Connect(function() TweenService:Create(btn, TweenInfo.new(0.3), {BackgroundColor3 = base}):Play() end)
+end
+
+hover(ChannelBtn, Color3.fromRGB(0,140,255), Color3.fromRGB(0,180,255))
+hover(ChatBtn, Color3.fromRGB(0,220,140), Color3.fromRGB(0,255,160))
+hover(ActivateBtn, Color3.fromRGB(255,60,150), Color3.fromRGB(255,100,200))
+
+print("Компактный охуенный лоадер загружен! Всё влезает идеально 🔥")
